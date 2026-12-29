@@ -1,0 +1,48 @@
+name: Validate DOTOS
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  local:
+    name: Local build and tests (Node 24)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Install locked dependencies
+        run: npm ci --include=dev --ignore-scripts --no-audit --no-fund
+
+      - name: Build and validate the portable application
+        run: |
+          npm run build -- --local
+          npm run validate -- --local
+
+      - name: Test the worker, UI and team workflows
+        run: npm test
+
+      - name: Test the local server and CLI fixtures
+        run: |
+          node local/test-mcp-team.mjs
+          sh cli/test-posix.sh
+          python3 cli/test-inventory.py
