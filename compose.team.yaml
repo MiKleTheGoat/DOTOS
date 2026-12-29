@@ -1,0 +1,8 @@
+# Opt-in LOCAL team MCP, distinct key from read-only. No changes to loopback publication.
+name: dotos-local
+services:
+  app:
+    environment:
+      DOTOS_MCP_MODE: team
+      DOTOS_MCP_ROLE: ${DOTOS_MCP_ROLE:?Choose the role recorded in this team key}
+      DOTOS_MCP_TOKEN_FILE: /data/mcp/team-${DOTOS_MCP_ROLE:?Choose an intended role}.json

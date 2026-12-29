@@ -1,0 +1,9 @@
+# Optional; regular docker compose up does not apply this file.
+# Generate the local key in the persistent data volume BEFORE selecting the overlay.
+name: dotos-local
+services:
+  app:
+    environment:
+      DOTOS_MCP_MODE: read-only
+      DOTOS_MCP_ROLE: ${DOTOS_MCP_ROLE:?Choose one intended role before enabling local MCP}
+      DOTOS_MCP_TOKEN_FILE: /data/mcp/read-only.key

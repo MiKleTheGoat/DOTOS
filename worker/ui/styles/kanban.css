@@ -1,0 +1,39 @@
+/* Read-only status board: tasks move on protocol events, never on drag. */
+.kb{margin-bottom:20px;min-width:0}.kb-head{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:12px}
+.kb-head h2{font-size:19px;margin:0 0 2px}.kb-head p,.kb-caption{font-size:12px;color:var(--muted);margin:2px 0}
+.kb-tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.kb-tools button,.kb-link{min-height:38px}
+.kb-scope{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:5px 0 12px;font-size:12px;color:var(--muted)}.kb-scope select{max-width:100%}
+.kb-mobile-hint{display:none}.kb-scroll{display:flex;align-items:stretch;gap:9px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:1px 2px 12px;scrollbar-width:thin}
+.kb-lane{--lane:#a4b2c8;flex:1 0 max(180px,18%);min-width:0;padding:9px;border:1px solid var(--line);border-top:2px solid var(--lane);border-radius:12px;background:#101522;scroll-snap-align:start}
+.kb-lane[data-kanban-stage=working]{--lane:#a99bff}.kb-lane[data-kanban-stage=reported]{--lane:#e7b579}.kb-lane[data-kanban-stage=received]{--lane:#7bccc9}.kb-lane[data-kanban-stage=closed]{--lane:#96c79f}
+.kb-lane h3{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 0 3px;font-size:13px;color:#f1f1fa}.kb-lane h3 small{border-radius:8px;background:#ffffff0d;padding:0 5px;color:#c9cbdb}.kb-explain{display:block;margin-bottom:8px;color:#a0aabe;font-size:10px;line-height:1.35}
+.kb-card{display:grid;gap:6px;text-align:left;width:100%;margin:7px 0 0;padding:11px 10px;background:#1b2031;border:1px solid #ffffff18;border-radius:10px;color:var(--txt);font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.kb-card:hover{background:#24283a;border-color:#9282cf80}.kb-card b{font-size:14px}.kb-card small,.kb-facts{font-size:11px;color:#b3b9cc}.kb-group{font-size:10px;color:#a7c6f3}.kb-snippet{border-top:1px solid var(--line);padding-top:6px;color:#d8dbeb}
+.kb-snippet span,.kb-snippet small{display:block}.kb-card .kb-excerpt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;color:#c7cbdc}.kb-outcome{font-weight:650;color:var(--lane)}.kb-lane .empty{padding:12px 5px;font-size:11px}
+.kb :focus-visible,.kb-detail :focus-visible{outline:2px solid #c3aeff;outline-offset:2px}
+.kb-detail{overflow-wrap:anywhere}.kb-detail h2{margin-bottom:5px}.kb-detail h3{margin:20px 0 8px;font-size:15px}.kb-detail ul,.kb-detail ol{padding-left:19px;margin:6px 0}.kb-detail li{margin-bottom:8px}
+.kb-links{display:grid;gap:5px}.kb-link{padding:7px 10px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.kb-report,.kb-art{padding:11px 0;border-top:1px solid var(--line)}.kb-report p,.kb-art pre,.kb-description{white-space:pre-wrap;word-break:break-word;margin:5px 0;font:inherit;font-size:13px;line-height:1.5;color:#d8dcea}.kb-report small,.kb-art small{display:block;color:var(--muted);font-size:11px}
+.kb-art summary{cursor:pointer}.kb-detail .kb-warning,.kb .kb-warning{color:#f1ca88}
+@media(max-width:700px){.kb-mobile-hint{display:block;margin:0 0 7px;font-size:11px;color:var(--muted)}.kb-lane{flex-basis:76vw;max-width:300px}.kb-scroll{gap:8px}.kb-head{gap:7px}.kb-scope{display:block}.kb-scope select{display:block;width:100%;margin-top:4px}.kb-tools button,.kb-link{min-height:44px}}
+
+.kb-summary{margin:6px 0;font-size:13px;color:var(--txt)}.kb-stages,.task-source-picker{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:8px 0 12px}
+.kb-stages button,.task-source-picker button{font-size:12px;min-height:36px;padding:6px 10px}
+.kb-stages button[aria-pressed=true],.task-source-picker button[aria-pressed=true]{background:#3a2d59;border-color:#ae91f5;color:#fff}
+.kb-lane-grid,.kb-all-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(225px,100%),1fr));gap:8px;align-items:start}
+.kb-lane-grid .kb-card,.kb-all-cards .kb-card{margin:0}.kb-scroll.kb-single{display:block}.kb-single .kb-stage-empty{display:none}.kb-single .kb-lane{max-width:none}
+.kb-scroll.kb-one-stage{display:block}.kb-one-stage .kb-lane{max-width:none}
+.kb-retry{margin-left:6px}.kb-stages button strong{font-variant-numeric:tabular-nums}.kb-stages button[aria-disabled=true]{opacity:.6}
+@media(max-width:700px){.kb-scroll.kb-auto{display:grid;gap:10px;overflow:visible}.kb-auto .kb-lane{max-width:none}.kb-auto.kb-populated .kb-stage-empty{display:none}.kb-stages button,.task-source-picker button{min-height:42px}.kb-scroll .kb-lane-grid{grid-template-columns:1fr}}
+
+/* Fold completed parent groups without hiding reports or changing the task count. */
+.kb-folder{min-width:0;margin:7px 0 0;border:1px solid #95c7a333;border-radius:11px;background:#1a2030;overflow-wrap:anywhere}
+.kb-folder summary{display:flex;align-items:flex-start;gap:8px;cursor:pointer;list-style:none;padding:10px;color:var(--txt);min-height:44px}
+.kb-folder summary::-webkit-details-marker{display:none}.kb-folder summary::marker{content:''}
+.kb-folder summary:hover{background:#ffffff07}.kb-folder-icon{color:#96c79f;flex:0 0 20px;margin-top:3px}.kb-folder-icon .icon{width:20px;height:20px}
+.kb-folder-body{display:grid;min-width:0;gap:4px;flex:1}.kb-folder-body b{font-size:13px;line-height:1.35}.kb-folder-body small{font-size:10px;color:var(--muted)}.kb-folder-tag{color:#a7c6f3!important;font-weight:650;letter-spacing:.03em}
+.kb-folder-arrow{font-size:18px;line-height:1;flex:none;transition:transform .2s ease;color:#9eb9a3}.kb-folder[open] .kb-folder-arrow{transform:rotate(180deg)}
+.kb-folder-cards{display:grid;gap:7px;padding:0 8px 8px}.kb-folder-cards .kb-card{margin:0}.kb-lane-grid .kb-folder,.kb-all-cards .kb-folder{margin:0}.kb-folder[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){.kb-folder-arrow{transition:none}}
+
+.kb-folder:not([open]) .kb-folder-cards{display:none}

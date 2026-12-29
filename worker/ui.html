@@ -1,0 +1,25 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>DOT OS · Штаб</title>
+<style>
+<!-- include: ui/styles/foundation.css -->
+<!-- include: ui/styles/scene-and-roster.css -->
+<!-- include: ui/styles/protocol.css -->
+<!-- include: ui/styles/crew.css -->
+<!-- include: ui/styles/kanban.css -->
+<!-- include: ui/styles/observatory.css -->
+<!-- include: ui/styles/registry.css -->
+</style><script defer src="/assets/world.js"></script></head>
+<body><a class="skip-content" href="#main" onclick="document.getElementById('main').focus();return false">К основному содержанию</a><div class="shell"><header class="top"><div class="logo"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="7"/><path d="M12 5V2m0 20v-3M5 12H2m20 0h-3"/><circle cx="12" cy="12" r="2.2" fill="#fff" stroke="none"/></svg></i><div>DOT<span style="color:#b4a1f9"> OS</span><em>PERSONAL COMMAND</em></div></div><nav class="nav" id="nav"></nav><div class="actions"><button aria-label="Поиск" id="searchBtn" class="round"></button><button id="refreshBtn" aria-label="Обновить" class="round"></button><button class="primary" onclick="edit('task')">+ Задача</button><span class="avatar" role="img" aria-label="Личный профиль" title="Личный профиль"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a7 7 0 0 1 14 0v1" stroke-linecap="round"/></svg></span></div></header>
+<main id="main" class="page" tabindex="-1"><div class="empty">Подключаю хранилище DOT OS…</div></main></div>
+<div class="shade" id="shade" onclick="closeDrawer()"></div><aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Панель подробностей"></aside><div class="toast" id="toast" role="status"></div>
+<script>
+<!-- include: ui/fragments/core.js -->
+<!-- include: ui/fragments/world.js -->
+<!-- include: ui/fragments/crew.js -->
+<!-- include: ui/fragments/team-data.js -->
+<!-- include: ui/fragments/kanban.js -->
+<!-- include: ui/fragments/screens.js -->
+<!-- include: ui/fragments/interaction.js -->
+<!-- include: ui/fragments/registry.js -->
+<!-- include: ui/fragments/registry-inventory.js -->
+<!-- include: ui/fragments/boot.js -->
+</script></body></html>

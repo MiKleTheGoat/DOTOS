@@ -1,0 +1,27 @@
+dist/
+site.tar.gz
+node_modules/
+art/*.blend
+art/*.blend1
+art/*.png
+art/render.log
+art/world.bundle.js
+# Personal/local state: never include in a portable source repository.
+.idea/
+.env
+.env.*
+!.env.example
+data/
+.dotos/
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.db-*
+*.pem
+*.key
+*.token
+dotos-inventory*.json
+*.zip
+__pycache__/
+.openai/

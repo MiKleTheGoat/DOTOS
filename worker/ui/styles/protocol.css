@@ -1,0 +1,12 @@
+.team-live .record:not(button),.team-live .card{cursor:default}
+.team-live .box-head{align-items:flex-start;flex-wrap:wrap}
+.team-live .record b,.team-live .record small,.team-live .chip{white-space:normal;overflow-wrap:anywhere}
+.team-live .panel,.team-live .stats>*{min-width:0}
+.team-live .note,.team-live .card p,.team-note-text{overflow-wrap:anywhere}
+.team-live .card p,.team-note-text{display:block;white-space:pre-wrap;-webkit-line-clamp:unset}
+.team-live .subgrid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.team-live button.record{width:100%;text-align:left;color:inherit;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0}
+.team-live button.record:hover{background:#ffffff08}
+.team-live [data-team-focus]:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.team-live .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 16px}
+@media(max-width:720px){.team-live .subgrid{grid-template-columns:minmax(0,1fr)}.team-live .record{flex-wrap:wrap}.team-live .record .body{min-width:50%}.team-live .stats{gap:4px}.team-live .stat{padding:7px}.team-live .status{white-space:normal}}

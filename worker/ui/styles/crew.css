@@ -1,0 +1,54 @@
+/* The shared apron is not a physical host assignment. */
+.scene .world{padding-bottom:55px;align-items:flex-start}
+.scene .world .islabel{margin-bottom:2px}.scene .world .island .desc{margin:0 0 2px;min-height:15px}
+.agent-stage{position:absolute;z-index:2;left:8%;right:8%;bottom:0;height:100px;pointer-events:none;isolation:isolate}
+
+
+
+
+
+.stage-row{position:relative;height:100%;isolation:isolate}
+.stage-row:before{content:"";position:absolute;inset:30% -3% 14%;border-radius:50%;border:1px solid #aebfe453;background:radial-gradient(ellipse at 38% 30%,#607f917a,#344158d6 58%,#24253cd9);box-shadow:0 4px 0 -1px #36384e,0 7px 0 -1px #202636,0 13px 15px -4px #05081591;z-index:-1;pointer-events:none}
+.stage-row:after{content:"";position:absolute;inset:42% 3% 24%;border:1px dashed #9edbd03b;border-radius:50%;z-index:-1;pointer-events:none}
+.stage-bot{position:absolute;left:var(--sx);top:var(--sy);width:clamp(48px,12%,84px);min-height:44px;display:grid;justify-items:center;gap:0;color:var(--txt);padding:0 1px;border:0;border-radius:24px;background:none!important;box-shadow:none!important;text-shadow:0 1px 3px #040812,0 0 5px #030816;transform:translateX(-50%)!important;transition:none;touch-action:manipulation;pointer-events:auto}
+.stage-bot:focus-visible{outline:2px solid #e8dcff;outline-offset:1px}
+.stage-bot .unit-svg{width:clamp(39px,5.15vw,62px);height:auto;display:block;overflow:visible}
+.stage-bot .stage-name{font-size:11px;line-height:1.35;font-weight:650;max-width:100%;overflow-wrap:anywhere}
+.stage-bot .stage-status{font-size:10px;line-height:1.5;color:#abb3c6}
+.stage-bot[data-state=working] .stage-status{color:#8debc4}
+.stage-bot[data-state=stale] .stage-status{color:#f5cf82}
+.stage-bot[data-state=unknown] .stage-status{color:#c3b5e3}
+.stage-bot .foot-light,.stage-bot .report-ring{opacity:0}
+.stage-bot[data-state=working] .foot-light{opacity:.9;stroke-width:1.55}
+.stage-bot .work-trace{visibility:hidden}
+.stage-bot[data-state=working]{z-index:1}
+.stage-bot[data-state=working] .unit-svg{transform:translateY(2px) scale(1.065);transform-origin:50% 87%}
+.stage-bot[data-state=working] .work-trace{visibility:visible}
+.stage-bot[data-state=working] .stage-status{font-weight:650}
+.stage-bot[data-state=stale] .status-pip{fill:#f5c46e}
+.stage-bot[data-state=working] .status-pip{fill:#a3ffd6}
+.stage-bot[data-state=unknown] .status-pip{fill:#bda4eb}
+.stage-bot[data-state=working] .tool-arm{transform-origin:47px 43px;animation:stage-tap 2.4s ease-in-out infinite;animation-delay:var(--beat,0s)}
+.stage-bot[data-state=working] .unit-head{transform-origin:32px 38px;animation:stage-read 3.8s ease-in-out infinite;animation-delay:var(--beat,0s)}
+.stage-bot.report-pulse .report-ring{transform-origin:32px 60px;animation:stage-send 1.05s ease-out 1}
+.stage-bot.report-pulse .stage-status{font-weight:700}
+@keyframes stage-tap{0%,34%,80%,100%{transform:rotate(0)}48%,65%{transform:rotate(-13deg)}}
+@keyframes stage-read{0%,40%,85%,100%{transform:rotate(0)}62%{transform:rotate(3deg)}}
+@keyframes stage-send{0%{opacity:0;transform:scale(.62)}18%{opacity:.95}100%{opacity:0;transform:scale(1.34)}}
+.stage-card-state{display:inline-flex;margin:5px 0;color:#d9d4ef;font-size:13px;font-weight:600}
+.stage-tasks{margin:12px 0 18px;padding:0;list-style:none}
+.stage-tasks li{border-top:1px solid var(--line);padding:10px 0}
+.stage-tasks b,.stage-tasks small{display:block;overflow-wrap:anywhere}
+.stage-tasks small{font-size:12px;color:var(--muted)}
+@media(max-width:600px){.scene .world{padding-bottom:109px}.agent-stage{left:4%;right:4%;height:151px}.stage-bot{left:var(--mx);top:var(--my);width:66px}.stage-bot .unit-svg{width:44px}.stage-row:before{inset:14% 0 17%}.stage-row:after{inset:23% 4% 28%}}
+@media(prefers-reduced-motion:reduce){.agent-stage *,.agent-stage *::before,.agent-stage *::after{animation:none!important;transition:none!important}.agent-stage .report-ring{opacity:0!important}}
+
+/* Team deck stays at the bottom of the scene and grows with configured slots. */
+.scene{display:flex;flex-direction:column}.scene .worldclip{flex:1;display:flex;align-items:stretch;touch-action:pan-y}.scene .world{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:space-between;align-items:start;gap:12px;padding:14px 20px 12px}.scene .world .island{width:100%;justify-self:center}.scene .connector{top:26%}
+.agent-stage{position:relative;grid-column:1/-1;left:auto;right:auto;bottom:auto;height:auto;align-self:end;padding:14px 0 7px;pointer-events:auto}.stage-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10px 12px;min-height:110px;height:auto;padding:4px 8px 8px}.stage-row:before{inset:30px -1% 13px;border-radius:48% / 24px}.stage-row:after{inset:42px 2% 25px;border-radius:48% / 17px}
+.stage-bot{position:relative;left:auto;top:auto;width:clamp(54px,10.5%,86px);flex:0 0 clamp(54px,10.5%,86px);transform:none!important;min-height:86px}.stage-bot .unit-svg{width:clamp(43px,5.15vw,62px)}.stage-bot .stage-name{white-space:nowrap;overflow-wrap:normal}.stage-add{pointer-events:auto;display:grid;justify-items:center;gap:5px;align-content:center;min-height:86px;width:clamp(54px,10.5%,86px);flex:0 0 clamp(54px,10.5%,86px);padding:0 2px;background:transparent!important;border:0;color:#a6bad7;font-size:10px;box-shadow:none!important;transform:none!important}.stage-add-ring{display:grid;place-items:center;width:49px;height:49px;border:1px dashed #adc6f0a3;border-radius:21px;background:radial-gradient(circle,#8fadd424,#54709416);color:#cdf0ff;font-size:32px;line-height:1;font-weight:300;transition:transform .2s,box-shadow .2s}.stage-add:hover .stage-add-ring,.stage-add:focus-visible .stage-add-ring{transform:translateY(-3px);box-shadow:0 0 18px #98bdf050}.stage-add:focus-visible{outline:2px solid #e8dcff;outline-offset:1px}.team-roster-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:7px}.team-roster-controls button.record,.stage-role-choice{width:100%;text-align:left}.stage-role-choice[disabled]{opacity:.45;cursor:not-allowed}
+@media(max-width:600px){.scene .world{padding:10px 8px 10px;gap:7px}.agent-stage{padding:8px 0 4px;left:auto;right:auto;height:auto}.stage-row{gap:7px;min-height:90px;padding:5px 2px}.stage-bot,.stage-add{width:64px;flex-basis:64px}.stage-bot .unit-svg{width:42px}.stage-add-ring{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.stage-add-ring{transition:none}}
+
+.stage-bot.stage-arrive .unit-svg{animation:stage-arrive .55s cubic-bezier(.2,.8,.25,1.15) both}@keyframes stage-arrive{0%{opacity:0;transform:translateY(15px) scale(.75)}75%{opacity:1;transform:translateY(-3px) scale(1.05)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.stage-bot.stage-arrive .unit-svg{animation:none}}

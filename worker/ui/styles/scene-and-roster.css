@@ -1,0 +1,25 @@
+.island-art{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 11px 22px #0005);transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s;user-select:none;pointer-events:none}
+.island>.island-art{max-height:335px;aspect-ratio:760/630}
+.island:hover>.island-art{transform:translateY(-7px) scale(1.025);filter:drop-shadow(0 16px 27px #8f68ff26)}
+.island-viewer{overflow:hidden;background:radial-gradient(ellipse,#9280d71b,transparent 70%);border-radius:16px;min-height:220px}
+.island-viewer.viewer-active{height:320px;touch-action:none;border:1px solid var(--line)}
+.island-viewer .island-art{width:100%;height:100%;max-height:310px}
+.island .desc{margin-top:-9px}
+.scene .world{padding-top:2px;padding-bottom:15px}
+@media(max-width:520px){.island>.island-art{max-height:230px}.island .desc{margin-top:0}}
+
+
+
+
+.roster{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.agent-tile{background:linear-gradient(145deg,#24223a88,#181d2b88);display:flex;gap:5px;align-items:center;flex-direction:column;border-radius:12px;padding:5px 5px 8px;min-width:0}
+.agent-tile:hover{border-color:#ad8aff55;background:#28213a}
+.roster-avatar{width:63px;height:60px;filter:drop-shadow(0 1px 5px #b19dff22)}
+.agent-caption{max-width:100%;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.agent-caption b{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.agent-caption small{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.agent-caption .agent-status{color:#c6accf;font-size:9px;margin-top:3px}
+.roster.large{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.roster.large .agent-tile{padding:18px 10px}.roster.large .roster-avatar{width:94px;height:88px}.roster.large .agent-caption b{font-size:16px}.roster.large .agent-caption small{font-size:12px}.roster.large .agent-caption .agent-status{font-size:11px}
+@media(max-width:850px){.roster{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.roster-avatar{width:54px;height:50px}}

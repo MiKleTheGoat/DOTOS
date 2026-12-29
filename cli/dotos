@@ -1,0 +1,51 @@
+#!/bin/sh
+# Installed by install.sh. All configuration paths are literal data, never evaluated.
+set -eu
+verb=${1:-help}
+usage() { printf '%s\n' 'Usage: dotos start | stop | status | scan --output dotos-inventory.json [--kind skill|plugin|mcp] [--mcp-configs] [--mcp-dir DIR]'; }
+die() { printf 'DOT OS: %s\n' "$*" >&2; exit 1; }
+case "$verb" in -h|--help|help) usage; exit 0 ;; start|stop|status|scan) : ;; *) usage >&2; exit 2 ;; esac
+[ "$verb" = scan ] || [ "$#" -eq 1 ] || { usage >&2; exit 2; }
+config="$HOME/.config/dotos/project-dir"
+[ -r "$config" ] || die "No local project configured. Run sh install.sh from the extracted project."
+IFS= read -r root < "$config" || die "Cannot read project path: $config"
+[ -f "$root/compose.yaml" ] || die "Project moved or incomplete. Run its install.sh again."
+if [ "$verb" = scan ]; then
+  shift
+  command -v python3 >/dev/null 2>&1 || die "Only dotos scan needs Python 3.8+ on this host; start/stop do not."
+  exec python3 -I -B -S "$root/cli/inventory.py" "$@"
+fi
+cd "$root" || die "Cannot open project: $root"
+command -v docker >/dev/null 2>&1 || die "Install Docker Desktop with Compose v2."
+docker compose version >/dev/null 2>&1 || die "Docker Compose v2 is required."
+docker info >/dev/null 2>&1 || die "Start Docker Desktop and wait for its engine."
+compose() { docker compose --project-name dotos-local --project-directory "$root" --file "$root/compose.yaml" "$@"; }
+running() { compose ps --status running --quiet app; }
+health() {
+  body=$(curl --silent --show-error --fail --noproxy '*' --max-time 2 http://127.0.0.1:4317/api/health 2>/dev/null) || return 1
+  printf '%s' "$body" | grep -Eq '"ok"[[:space:]]*:[[:space:]]*true([[:space:]]*[,}])' &&
+    printf '%s' "$body" | grep -Eq '"mode"[[:space:]]*:[[:space:]]*"local"'
+}
+case "$verb" in
+  stop)
+    compose stop app || die "Docker Compose could not stop the service."
+    printf '%s\n' 'DOT OS stopped. Its named volume was kept.'
+    ;;
+  start|status)
+    command -v curl >/dev/null 2>&1 || die "curl is required for the local health check."
+    if [ "$verb" = start ]; then
+      compose up --build --detach app || die "Start failed. See the Docker message above (engine, build, or port 4317)."
+      tries=0
+      while [ "$tries" -lt 60 ]; do
+        ids=$(running) || die "Cannot read service state."
+        if [ -n "$ids" ] && health; then printf '%s\n' 'DOT OS ready: http://127.0.0.1:4317'; exit 0; fi
+        tries=$((tries + 1)); sleep 1
+      done
+      die "Startup did not pass the local health check. Run dotos status and inspect Docker Desktop logs."
+    fi
+    ids=$(running) || die "Cannot read service state."
+    if [ -z "$ids" ]; then printf '%s\n' 'DOT OS stopped.'; exit 3; fi
+    health || die "Container is running but local health is not confirmed."
+    printf '%s\n' 'DOT OS healthy: http://127.0.0.1:4317'
+    ;;
+esac

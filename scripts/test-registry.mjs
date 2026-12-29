@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import worker from '../dist/server/index.js';
+import {createWorkerFixture,startTestPage} from './test-fixture.mjs';
+
+const {env,db}=createWorkerFixture(),base='https://test.invalid';
+const send=(path,body,{local=false,origin=base,owner=true}={})=>{
+ const hdr={'Content-Type':'application/json'};if(origin!==null)hdr.Origin=origin;if(owner)hdr['X-Dot-Registry']='owner';
+ return worker.fetch(new Request(base+path,{method:body===undefined?'GET':'POST',headers:hdr,body:body===undefined?undefined:JSON.stringify(body)}),{...env,DOTOS_LOCAL:local})
+};
+const post=async(path,v,opts)=>{const r=await send('/api/registry/'+path,v,opts);assert.equal(r.status,200,await r.clone().text());return r.json()};
+const read=async(role=null,opts={})=>(await send('/api/registry'+(role?'/role?role_id='+role:''),undefined,opts)).json();
+const initial=await read();assert.equal(initial.entries.length,0);assert.equal(initial.roles.length,6);
+const manual={kind:'skill',name:'Sample note helper',url:'https://example.test/skill',note:'Public project documentation'};
+assert.equal((await send('/api/registry/save',manual,{owner:false})).status,403);
+const {id}=await post('save',manual);
+let state=await read('designer');let entry=state.entries.find(e=>e.id===id);assert.deepEqual(entry.policy,{designer:'unassigned'});assert.deepEqual(entry.observations,{});
+assert.equal((await send('/api/registry/save',{...manual,url:'http://example.test/skill'})).status,400);
+assert.equal((await send('/api/registry/save',{...manual,url:'https://example.test/skill?token=sample'})).status,400);
+assert.equal((await send('/api/registry/save',manual)).status,409);
+assert.equal((await post('assign',{id,role_id:'designer',policy:'allow'})).changed,true);
+assert.equal((await post('assign',{id,role_id:'designer',policy:'allow'})).changed,false);
+await post('assign',{id,role_id:'research',policy:'deny'});
+let item={key:'sample-note',kind:'skill',name:'Sample note helper',url:manual.url,state:'listed'};
+await post('observe',{scope:'dot',source:'skill_catalog',items:[item]},{origin:null});
+assert.equal((await send('/api/registry/observe',{scope:'dot',source:'skill_catalog',items:[{...item,state:'verified'}]})).status,400);
+let shared=(await read()).entries[0];assert.equal(shared.id,id);assert.equal(shared.policy.designer,'allow');assert.equal(shared.policy.research,'deny');assert.equal(shared.note,manual.note);assert.equal(shared.observations.dot.state,'listed');assert.equal(shared.observations.designer,undefined);
+await post('observe',{scope:'designer',source:'authorized_read',items:[{...item,state:'verified',verified_at:'2025-01-02T03:04:05Z'}]},{origin:null});
+state=await read('designer');assert.equal(state.entries.length,1);assert.equal(state.entries[0].observations.designer.state,'verified');assert.equal(state.entries[0].observations.designer.last_verified_at,'2025-01-02T03:04:05.000Z');assert.deepEqual(Object.keys(state.entries[0].policy),['designer']);assert.equal(state.audit.length,0);
+assert.equal((await read('research')).entries[0].observations.designer,undefined);
+assert.equal((await send('/api/registry/assign',{id,role_id:'designer',policy:'deny'},{origin:'https://elsewhere.test'})).status,403);
+assert.equal((await send('/api/registry/observe',{scope:'dot',source:'skill_catalog',items:[item]},{local:true})).status,403);
+assert.equal((await read(null,{local:true})).mode,'local');assert.deepEqual((await read(null,{local:true})).entries[0].observations,{});
+assert((await read()).audit.some(e=>e.action==='policy'&&e.scope==='research'));
+const rpc=await (await send('/mcp',{jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'dot_os_registry_for_role',arguments:{role_id:'designer'}}})).json();
+assert.equal(rpc.result.structuredContent.result.entries[0].policy.designer,'allow');
+const shell=await (await send('/integrations')).text();assert(shell.includes('registryPage()'));assert(shell.includes('regAssign(this)'));assert(shell.includes('X-Dot-Registry'));assert(!shell.includes('<!-- include:'));
+const ui=await startTestPage('/integrations/',env);assert.match(ui.q('#registry').textContent,/Sample note helper/);
+const cell=ui.q('select[data-reg-role="analyst"]');assert(cell&&cell.dataset.regId===id);
+await ui.change(cell,'deny');assert.equal((await read('analyst')).entries[0].policy.analyst,'deny');
+const button=ui.q('button[data-reg-id="'+id+'"]');await ui.click(button);assert(ui.q('#regForm'));
+assert.match(ui.q('#drawer').textContent,/Открыть ссылку/);assert(!ui.requests.some(s=>String(s).includes('example.test/skill')));
+db.close();console.log('PASS: role assignments independent from verified capability; metadata-only import, audit, owner marker, exact origin, private role view, local mode and registry entry page.');
